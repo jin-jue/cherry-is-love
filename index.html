@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Snow &amp; Cherry — A Christmas Keepsake Card of our favorite moments from May to December 2026.">
-  <title>Snow &amp; Cherry — Christmas Keepsake 2026</title>
+  <meta name="description" content="Cherry is Love — A Christmas Keepsake Card of our favorite moments with Cherry from May to December 2026.">
+  <title>Cherry is Love — Christmas Keepsake 2026</title>
   <script>
     {
       const params = new URLSearchParams(window.location.search);
       const paramTheme = params.get("theme");
-      const saved = (paramTheme === "dark" || paramTheme === "light") ? paramTheme : localStorage.getItem("snow-cherry-theme");
+      const saved = (paramTheme === "dark" || paramTheme === "light") ? paramTheme : (localStorage.getItem("cherry-is-love-theme") || localStorage.getItem("snow-cherry-theme"));
       const meta = document.querySelector('meta[name="color-scheme"]');
       if (saved === "dark" || saved === "light") {
         if (meta) meta.content = saved;
@@ -21,6 +21,7 @@
       }
     }
   </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ctext%20y%3D'50'%20font-size%3D'50'%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,9 +32,9 @@
 
   <div class="top-bar">
     <div class="top-bar-inner">
-      <a href="#top" class="brand-mark" aria-label="Snow and Cherry home">
+      <a href="#top" class="brand-mark" aria-label="Cherry is Love home">
         <span class="brand-icon" aria-hidden="true">❄️</span>
-        <span class="brand-text">Snow &amp; Cherry</span>
+        <span class="brand-text">Cherry is Love</span>
         <span class="brand-icon" aria-hidden="true">🍒</span>
       </a>
 
@@ -104,26 +105,35 @@
     <section class="filter-section" aria-label="Filter moments by mood">
       <div class="filter-header">
         <h2 class="section-title">Unwrap by Mood</h2>
-        <p class="section-note" id="moment-count">Showing all 20 keepsake moments</p>
+        <p class="section-note" id="moment-count">Showing all 48 keepsake moments</p>
       </div>
       <div class="filter-pills" role="tablist" aria-label="Mood categories">
         <button type="button" class="filter-pill is-active" data-mood="all" role="tab" aria-selected="true">
-          ✨ All <span class="pill-count">20</span>
+          ✨ All <span class="pill-count">48</span>
         </button>
         <button type="button" class="filter-pill" data-mood="meaningful" role="tab" aria-selected="false">
-          🕊️ Meaningful <span class="pill-count">4</span>
+          🕊️ Meaningful <span class="pill-count">6</span>
         </button>
         <button type="button" class="filter-pill" data-mood="sweet" role="tab" aria-selected="false">
-          🌸 Sweet <span class="pill-count">4</span>
+          🌸 Sweet <span class="pill-count">6</span>
         </button>
         <button type="button" class="filter-pill" data-mood="playful" role="tab" aria-selected="false">
-          😆 Playful <span class="pill-count">4</span>
+          😆 Playful <span class="pill-count">6</span>
         </button>
         <button type="button" class="filter-pill" data-mood="caring" role="tab" aria-selected="false">
-          🫂 Caring <span class="pill-count">4</span>
+          🫂 Caring <span class="pill-count">6</span>
         </button>
         <button type="button" class="filter-pill" data-mood="thoughtful" role="tab" aria-selected="false">
-          💌 Thoughtful <span class="pill-count">4</span>
+          💌 Thoughtful <span class="pill-count">6</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="faith" role="tab" aria-selected="false">
+          🙏 Faith &amp; Prayers <span class="pill-count">6</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="everyday" role="tab" aria-selected="false">
+          ☕ Everyday &amp; Cozy <span class="pill-count">6</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="cheers" role="tab" aria-selected="false">
+          🎯 Cheers &amp; Dreams <span class="pill-count">6</span>
         </button>
       </div>
     </section>
@@ -156,10 +166,6 @@
       <div class="signoff-signature">
         <span class="sig-line">Under the same moon, always rooting for you —</span>
         <span class="sig-name">Jin ❄️</span>
-      </div>
-      <div class="footer-actions">
-        <button type="button" id="shuffle-btn" class="secondary-btn">✨ Highlight a Random Moment</button>
-        <button type="button" id="footer-theme-btn" class="secondary-btn">Switch Theme</button>
       </div>
     </footer>
   </main>
