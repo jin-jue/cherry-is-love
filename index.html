@@ -4,13 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Cherry is Love — A Christmas Keepsake Card of our favorite moments with Cherry from May to December 2026.">
-  <title>Cherry is Love — Christmas Keepsake 2026</title>
+  <meta name="description" content="Cherry is Love — An interactive Christmas letter gift of our favorite moments from May to December 2026.">
+  <title>Cherry is Love — A Christmas Letter Gift 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ctext%20y%3D'50'%20font-size%3D'50'%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fsvg%3E">
   <script>
     {
       const params = new URLSearchParams(window.location.search);
       const paramTheme = params.get("theme");
-      const saved = (paramTheme === "dark" || paramTheme === "light") ? paramTheme : (localStorage.getItem("cherry-is-love-theme") || localStorage.getItem("snow-cherry-theme"));
+      const saved = (paramTheme === "dark" || paramTheme === "light")
+        ? paramTheme
+        : (localStorage.getItem("cherry-is-love-theme") || localStorage.getItem("snow-cherry-theme"));
       const meta = document.querySelector('meta[name="color-scheme"]');
       if (saved === "dark" || saved === "light") {
         if (meta) meta.content = saved;
@@ -19,9 +22,11 @@
         const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = prefersDark ? "dark" : "light";
       }
+      if (params.get("opened") === "1") {
+        document.documentElement.dataset.opened = "1";
+      }
     }
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ctext%20y%3D'50'%20font-size%3D'50'%3E%F0%9F%8D%92%3C%2Ftext%3E%3C%2Fsvg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,6 +35,7 @@
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
+  <!-- Minimal Sticky Top Bar -->
   <div class="top-bar">
     <div class="top-bar-inner">
       <a href="#top" class="brand-mark" aria-label="Cherry is Love home">
@@ -42,117 +48,132 @@
         <span class="theme-toggle-track" aria-hidden="true">
           <span class="theme-toggle-thumb"></span>
         </span>
-        <span class="theme-toggle-label" id="theme-toggle-label">Snowy Dark</span>
+        <span class="theme-toggle-label" id="theme-toggle-label">❄️ Snowy Dark</span>
       </button>
     </div>
   </div>
 
-  <main id="top" class="page-shell">
-    <!-- Hero Christmas Card -->
-    <header class="hero-card">
-      <div class="hero-ribbon" aria-hidden="true">
-        <span></span>
-        <div class="wax-seal" title="Christmas 2026 Keepsake">❄️ × 🍒</div>
-        <span></span>
+  <!-- Sealed Christmas Envelope Landing -->
+  <section id="envelope-stage" class="envelope-stage" aria-label="Sealed Christmas letter">
+    <div class="envelope-wrap">
+      <p class="envelope-eyebrow">A Christmas Keepsake · December 2026</p>
+
+      <div class="envelope" id="christmas-envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-peek">
+          <span class="peek-line">Dearest Cherry,</span>
+          <span class="peek-sub">Our favorite moments, kept safe for Christmas…</span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front">
+          <div class="envelope-address">
+            <span class="addr-to">For My Manding,</span>
+            <h1 class="addr-name">Cherry 🍒</h1>
+            <span class="addr-date">Merry Christmas 2026 · From Jin ❄️</span>
+          </div>
+        </div>
+        <button type="button" id="open-envelope-btn" class="wax-seal-btn" aria-label="Tap the wax seal to open your Christmas letter">
+          <span class="wax-seal-ring">
+            <span class="wax-seal-emblem">❄️ × 🍒</span>
+          </span>
+          <span class="wax-seal-hint">Tap the seal to open</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opened Gift Content -->
+  <main id="gift-content" class="page-shell is-hidden">
+    <div id="top"></div>
+
+    <!-- Heartfelt Opening Letter -->
+    <header class="letter-paper hero-letter">
+      <div class="postmark-row">
+        <span class="postmark-badge">✦ DEC 25, 2026 · CHRISTMAS EDITION</span>
+        <span class="postmark-stats">8,443 messages · 7+ months · 6 letters · ∞ prayers</span>
       </div>
 
-      <p class="eyebrow">Christmas Keepsake · May – December 2026</p>
+      <p class="letter-salutation">Dearest Cherry,</p>
       <h1 class="hero-title">
-        A Little Christmas Card<br>
-        <em>of Our Favorite Moments</em>
+        Every Little Moment<br>
+        <em>Worth Keeping This Christmas</em>
       </h1>
-      <p class="hero-subtitle">
-        Eight thousand messages, six handmade letters, countless prayers, Bisaya lessons,
-        and late-night laughs—gathered into one cozy corner for Christmas.
-      </p>
-
-      <div class="stats-grid" aria-label="Conversation highlights">
-        <div class="stat-pill">
-          <span class="stat-value">8,443</span>
-          <span class="stat-label">Messages Shared</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value">7+ mos</span>
-          <span class="stat-label">May 6 – Dec 11, 2026</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value">6</span>
-          <span class="stat-label">Handmade Letters</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value">∞</span>
-          <span class="stat-label">Prayers &amp; Amping</span>
-        </div>
+      <div class="letter-prose">
+        <p>
+          I didn't want to hand you a plain chat export—I wanted to wrap our favorite days from May to December
+          like a real letter you can open slowly. Every reply, every Bisaya correction, every midnight prayer,
+          and even the silly GIFs we spammed at each other.
+        </p>
+        <p>
+          Take your time flipping through each chapter. Tap any GIF or photo to see it closer, heart the memories
+          you want to keep at the top, and peek inside the little notes I left in the margins for you.
+        </p>
       </div>
 
-      <div class="lexicon-strip" aria-label="Our little dictionary">
-        <span class="lexicon-label">Our Little Dictionary:</span>
-        <div class="lexicon-tags">
-          <span>Manding</span>
-          <span>Gudo</span>
-          <span>Seresa</span>
-          <span>Baby Lee</span>
-          <span>Yuj Jen</span>
-          <span>Omki?</span>
-          <span>Soafer</span>
-          <span>Maayong Buntag sa Imoha</span>
-          <span>Amping Always</span>
+      <!-- Interactive Our Little Dictionary -->
+      <div class="dictionary-block" aria-label="Our little dictionary">
+        <div class="dictionary-head">
+          <span class="dictionary-label">Our Little Dictionary</span>
+          <span class="dictionary-hint">Tap any word to peek at its story</span>
+        </div>
+        <div class="dictionary-chips" id="dictionary-chips"></div>
+        <div class="dictionary-card" id="dictionary-card" hidden>
+          <strong id="dict-term"></strong>
+          <p id="dict-meaning"></p>
         </div>
       </div>
     </header>
 
-    <!-- Mood Filters -->
-    <section class="filter-section" aria-label="Filter moments by mood">
-      <div class="filter-header">
-        <h2 class="section-title">Unwrap by Mood</h2>
-        <p class="section-note" id="moment-count">Showing all 48 keepsake moments</p>
+    <!-- Interactive Keepsake Chapter Reader -->
+    <section class="reader-section" aria-labelledby="reader-heading">
+      <div class="reader-header">
+        <div>
+          <p class="eyebrow">Flip Through Our Chapters</p>
+          <h2 id="reader-heading" class="section-title">Unwrap a Memory</h2>
+        </div>
+        <div class="view-switch" role="group" aria-label="View mode">
+          <button type="button" class="view-btn is-active" data-view="stage" aria-pressed="true">Card View</button>
+          <button type="button" class="view-btn" data-view="grid" aria-pressed="false">Chapter Overview</button>
+        </div>
       </div>
-      <div class="filter-pills" role="tablist" aria-label="Mood categories">
-        <button type="button" class="filter-pill is-active" data-mood="all" role="tab" aria-selected="true">
-          ✨ All <span class="pill-count">48</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="meaningful" role="tab" aria-selected="false">
-          🕊️ Meaningful <span class="pill-count">6</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="sweet" role="tab" aria-selected="false">
-          🌸 Sweet <span class="pill-count">6</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="playful" role="tab" aria-selected="false">
-          😆 Playful <span class="pill-count">6</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="caring" role="tab" aria-selected="false">
-          🫂 Caring <span class="pill-count">6</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="thoughtful" role="tab" aria-selected="false">
-          💌 Thoughtful <span class="pill-count">6</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="faith" role="tab" aria-selected="false">
-          🙏 Faith &amp; Prayers <span class="pill-count">6</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="everyday" role="tab" aria-selected="false">
-          ☕ Everyday &amp; Cozy <span class="pill-count">6</span>
-        </button>
-        <button type="button" class="filter-pill" data-mood="cheers" role="tab" aria-selected="false">
-          🎯 Cheers &amp; Dreams <span class="pill-count">6</span>
-        </button>
+
+      <!-- Chapter Tabs -->
+      <div class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="Memory chapters"></div>
+
+      <!-- Chapter Intro + Progress -->
+      <div class="chapter-bar">
+        <p class="chapter-intro" id="chapter-intro"></p>
+        <span class="chapter-progress" id="chapter-progress"></span>
       </div>
+
+      <!-- Focused Interactive Card Stage -->
+      <div id="card-stage-wrap" class="card-stage-wrap">
+        <div class="card-stage" id="card-stage" aria-live="polite"></div>
+
+        <div class="stage-controls">
+          <button type="button" id="prev-card-btn" class="nav-btn" aria-label="Previous memory">← Previous</button>
+          <div class="stage-dots" id="stage-dots" aria-label="Jump to memory in chapter"></div>
+          <button type="button" id="next-card-btn" class="nav-btn" aria-label="Next memory">Next →</button>
+        </div>
+        <p class="swipe-hint">Tip: Use ← → arrow keys or swipe left/right on mobile to flip memories.</p>
+      </div>
+
+      <!-- Chapter Overview Grid (hidden by default) -->
+      <div id="chapter-grid" class="chapter-grid" hidden></div>
     </section>
 
-    <!-- Curated Moments Grid -->
-    <section class="moments-grid" id="moments-grid" aria-live="polite"></section>
-
-    <!-- Keepsake Letters Shelf -->
+    <!-- Interactive 6 Handmade Letters Drawer -->
     <section class="letters-section" aria-labelledby="letters-heading">
       <div class="letters-header">
         <p class="eyebrow">Tucked Inside the Chat</p>
         <h2 id="letters-heading" class="section-title">The 6 Handmade Letters</h2>
-        <p class="section-note">Because ordinary chat bubbles weren't always enough to hold what mattered.</p>
+        <p class="section-note">Tap any envelope below to read an excerpt from the actual letter.</p>
       </div>
       <div class="letters-grid" id="letters-grid"></div>
     </section>
 
-    <!-- Christmas Sign-off Card -->
-    <footer class="signoff-card">
+    <!-- Warm Christmas Closing Letter -->
+    <footer class="letter-paper signoff-card">
       <div class="signoff-ornament" aria-hidden="true">✦ ❄️ 🍒 ✦</div>
       <h2 class="signoff-title">Merry Christmas, Cherry</h2>
       <p class="signoff-body">
@@ -160,16 +181,49 @@
         every burst of laughter at midnight, and for making ordinary days feel a whole lot lighter.
         May this Christmas wrap you and your loved ones in peace, joy, and God's gentle grace.
       </p>
-      <p class="signoff-ps">
-        P.S. Still waiting on that live caroling performance. <em>Wala nang bawian.</em> 🎶🍬
-      </p>
+
+      <div class="hug-wrap">
+        <button type="button" id="hug-btn" class="hug-btn">
+          <span aria-hidden="true">🫂</span> Send a Christmas Hug
+        </button>
+        <p id="secret-ps" class="secret-ps" hidden>
+          <strong>P.S.</strong> Still waiting on that live caroling performance—and a duet someday. <em>Wala nang bawian, Manding.</em> 🎶🍬❄️
+        </p>
+      </div>
+
       <div class="signoff-signature">
         <span class="sig-line">Under the same moon, always rooting for you —</span>
         <span class="sig-name">Jin ❄️</span>
       </div>
+
+      <div class="colophon">
+        <button type="button" id="replay-envelope-btn" class="text-link-btn">✉ Seal &amp; replay envelope opening</button>
+      </div>
     </footer>
   </main>
 
+  <!-- Letter Excerpt Modal -->
+  <dialog id="letter-modal" class="keepsake-dialog" aria-labelledby="modal-letter-title">
+    <div class="dialog-sheet">
+      <button type="button" class="dialog-close" id="close-letter-modal" aria-label="Close letter">✕</button>
+      <div class="dialog-icon" id="modal-letter-icon" aria-hidden="true"></div>
+      <p class="dialog-date" id="modal-letter-date"></p>
+      <h3 class="dialog-title" id="modal-letter-title"></h3>
+      <blockquote class="dialog-excerpt" id="modal-letter-excerpt"></blockquote>
+      <p class="dialog-note" id="modal-letter-note"></p>
+    </div>
+  </dialog>
+
+  <!-- Media Lightbox Modal -->
+  <dialog id="media-modal" class="keepsake-dialog media-dialog" aria-label="Expanded media view">
+    <div class="media-dialog-box">
+      <button type="button" class="dialog-close" id="close-media-modal" aria-label="Close media">✕</button>
+      <div id="media-modal-slot"></div>
+      <p class="media-modal-caption" id="media-modal-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
