@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Snow &amp; Cherry — A Christmas Keepsake Card of our favorite moments from May to December 2026.">
+  <title>Snow &amp; Cherry — Christmas Keepsake 2026</title>
+  <script>
+    {
+      const params = new URLSearchParams(window.location.search);
+      const paramTheme = params.get("theme");
+      const saved = (paramTheme === "dark" || paramTheme === "light") ? paramTheme : localStorage.getItem("snow-cherry-theme");
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (saved === "dark" || saved === "light") {
+        if (meta) meta.content = saved;
+        document.documentElement.dataset.theme = saved;
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = prefersDark ? "dark" : "light";
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#top" class="brand-mark" aria-label="Snow and Cherry home">
+        <span class="brand-icon" aria-hidden="true">❄️</span>
+        <span class="brand-text">Snow &amp; Cherry</span>
+        <span class="brand-icon" aria-hidden="true">🍒</span>
+      </a>
+
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme">
+        <span class="theme-toggle-track" aria-hidden="true">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="theme-toggle-label" id="theme-toggle-label">Snowy Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="top" class="page-shell">
+    <!-- Hero Christmas Card -->
+    <header class="hero-card">
+      <div class="hero-ribbon" aria-hidden="true">
+        <span></span>
+        <div class="wax-seal" title="Christmas 2026 Keepsake">❄️ × 🍒</div>
+        <span></span>
+      </div>
+
+      <p class="eyebrow">Christmas Keepsake · May – December 2026</p>
+      <h1 class="hero-title">
+        A Little Christmas Card<br>
+        <em>of Our Favorite Moments</em>
+      </h1>
+      <p class="hero-subtitle">
+        Eight thousand messages, six handmade letters, countless prayers, Bisaya lessons,
+        and late-night laughs—gathered into one cozy corner for Christmas.
+      </p>
+
+      <div class="stats-grid" aria-label="Conversation highlights">
+        <div class="stat-pill">
+          <span class="stat-value">8,443</span>
+          <span class="stat-label">Messages Shared</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">7+ mos</span>
+          <span class="stat-label">May 6 – Dec 11, 2026</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">6</span>
+          <span class="stat-label">Handmade Letters</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">∞</span>
+          <span class="stat-label">Prayers &amp; Amping</span>
+        </div>
+      </div>
+
+      <div class="lexicon-strip" aria-label="Our little dictionary">
+        <span class="lexicon-label">Our Little Dictionary:</span>
+        <div class="lexicon-tags">
+          <span>Manding</span>
+          <span>Gudo</span>
+          <span>Seresa</span>
+          <span>Baby Lee</span>
+          <span>Yuj Jen</span>
+          <span>Omki?</span>
+          <span>Soafer</span>
+          <span>Maayong Buntag sa Imoha</span>
+          <span>Amping Always</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mood Filters -->
+    <section class="filter-section" aria-label="Filter moments by mood">
+      <div class="filter-header">
+        <h2 class="section-title">Unwrap by Mood</h2>
+        <p class="section-note" id="moment-count">Showing all 20 keepsake moments</p>
+      </div>
+      <div class="filter-pills" role="tablist" aria-label="Mood categories">
+        <button type="button" class="filter-pill is-active" data-mood="all" role="tab" aria-selected="true">
+          ✨ All <span class="pill-count">20</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="meaningful" role="tab" aria-selected="false">
+          🕊️ Meaningful <span class="pill-count">4</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="sweet" role="tab" aria-selected="false">
+          🌸 Sweet <span class="pill-count">4</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="playful" role="tab" aria-selected="false">
+          😆 Playful <span class="pill-count">4</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="caring" role="tab" aria-selected="false">
+          🫂 Caring <span class="pill-count">4</span>
+        </button>
+        <button type="button" class="filter-pill" data-mood="thoughtful" role="tab" aria-selected="false">
+          💌 Thoughtful <span class="pill-count">4</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Curated Moments Grid -->
+    <section class="moments-grid" id="moments-grid" aria-live="polite"></section>
+
+    <!-- Keepsake Letters Shelf -->
+    <section class="letters-section" aria-labelledby="letters-heading">
+      <div class="letters-header">
+        <p class="eyebrow">Tucked Inside the Chat</p>
+        <h2 id="letters-heading" class="section-title">The 6 Handmade Letters</h2>
+        <p class="section-note">Because ordinary chat bubbles weren't always enough to hold what mattered.</p>
+      </div>
+      <div class="letters-grid" id="letters-grid"></div>
+    </section>
+
+    <!-- Christmas Sign-off Card -->
+    <footer class="signoff-card">
+      <div class="signoff-ornament" aria-hidden="true">✦ ❄️ 🍒 ✦</div>
+      <h2 class="signoff-title">Merry Christmas, Cherry</h2>
+      <p class="signoff-body">
+        Thank you for every prayer whispered on heavy days, every Bisaya correction,
+        every burst of laughter at midnight, and for making ordinary days feel a whole lot lighter.
+        May this Christmas wrap you and your loved ones in peace, joy, and God's gentle grace.
+      </p>
+      <p class="signoff-ps">
+        P.S. Still waiting on that live caroling performance. <em>Wala nang bawian.</em> 🎶🍬
+      </p>
+      <div class="signoff-signature">
+        <span class="sig-line">Under the same moon, always rooting for you —</span>
+        <span class="sig-name">Jin ❄️</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="shuffle-btn" class="secondary-btn">✨ Highlight a Random Moment</button>
+        <button type="button" id="footer-theme-btn" class="secondary-btn">Switch Theme</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
